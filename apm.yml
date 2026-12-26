@@ -1,0 +1,8 @@
+name: julie-honeypot-gate
+version: 1.0.0
+description: Pre-swap honeypot and risk gate for trading bots and agents, backed by Julie Security Network.
+author: Demetrius James, Julie Security Network
+includes: auto
+dependencies:
+  apm: []
+  mcp: []
