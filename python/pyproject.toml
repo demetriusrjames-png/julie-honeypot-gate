@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "julie-guard"
+version = "3.8.1"
+description = "Python client for Julie Security Network: pre-trade honeypot and smart-contract risk checks for AI agents and trading bots."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Julie Security Network" }]
+keywords = ["mcp", "x402", "honeypot", "smart-contract", "security", "trading-bot", "ai-agent", "base"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://juliesecuritynetwork.com"
+Documentation = "https://juliesecuritynetwork.com/docs/api"
+MCP = "https://juliesecuritynetwork.com/mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
