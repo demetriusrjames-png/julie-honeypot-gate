@@ -1,0 +1,34 @@
+{
+  "name": "julie-guard",
+  "version": "3.9.1",
+  "description": "Pre-swap quarantine/risk gate for trading bots: 10 free checks/day, then $0.01 x402 or $4.99/24h pass; technical_risk separate from certification_status; fail closed.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "mcp",
+    "security",
+    "honeypot",
+    "trading-bot",
+    "base",
+    "solana",
+    "web3"
+  ],
+  "author": {
+    "name": "Julie Security Network Command",
+    "email": "admin@juliesecuritynetwork.com",
+    "url": "https://juliesecuritynetwork.com"
+  },
+  "license": "MIT",
+  "homepage": "https://juliesecuritynetwork.com/docs/api",
+  "bugs": {
+    "url": "https://juliesecuritynetwork.com/docs/api"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/demetriusrjames-png/julie-honeypot-gate.git",
+    "directory": "npm"
+  }
+}
