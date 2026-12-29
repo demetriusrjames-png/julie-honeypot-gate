@@ -25,14 +25,14 @@ def test_audit_posts_address_and_chain():
     assert out["verdict"] == "block"
     method, url, headers, body = calls[0]
     assert method == "POST" and url.endswith("/api/audit")
-    assert json.loads(body) == {"address": "0xabc", "chain": "base"}
+    assert json.loads(body) == {"address": "0xabc", "chain": "base", "src": "mcp"}
 
 
 def test_scan_get_params():
     client, calls = make_client([(200, {"verdict": "clear"})])
     client.scan("0xabc", chain="ethereum")
     assert calls[0][0] == "GET"
-    assert "/api/scan?contract=0xabc&chain=ethereum" in calls[0][1]
+    assert "/api/scan?contract=0xabc&chain=ethereum&src=mcp" in calls[0][1]
 
 
 def test_402_raises_payment_required():
@@ -70,9 +70,16 @@ def test_quarantine_and_mcp_paths():
 
 
 def test_is_safe_fails_closed():
-    client, _ = make_client([(200, {"verdict": "unknown"}), (200, {"verdict": "clear"})])
+    client, _ = make_client([
+        (200, {"verdict": "WARN", "quarantined": True,
+               "technical_risk": "not_confirmed"}),
+        (200, {"verdict": "PROCEED", "quarantined": False,
+               "technical_risk": "low"}),
+        (200, {"verdict": "PROCEED", "quarantined": True,
+               "technical_risk": "confirmed"})])
     assert client.is_safe_to_trade("0xabc") is False
     assert client.is_safe_to_trade("0xabc") is True
+    assert client.is_safe_to_trade("0xabc") is False
 
 
 def test_error_status():
@@ -85,15 +92,27 @@ def test_error_status():
 
 
 def test_module_is_safe_shim():
-    client, _ = make_client([(200, {"verdict": "clear"})])
+    client, _ = make_client([(200, {"verdict": "PROCEED", "quarantined": False})])
     assert client.is_safe("0xabc") is True
     _, calls = make_client([])
     def transport(method, url, headers, body):
         return 402, {}, b'{"x402Version": 1}'
     assert is_safe("0xabc", transport=transport) is False
     def transport2(method, url, headers, body):
-        return 200, {}, b'{"verdict": "allow"}'
+        return 200, {}, b'{"verdict": "PROCEED", "quarantined": false}'
     assert is_safe("0xabc", chain="base", payer_wallet="0x123", transport=transport2) is True
+
+
+def test_creator_funnel_paths():
+    client, calls = make_client([(200, {}), (200, {}), (200, {}), (200, {})])
+    client.token_status("0xabc", chain="base")
+    client.quarantine_feed(limit=5, chain="base")
+    client.funnel_daily()
+    client.ownership_challenge("0xabc", wallet="0xdef")
+    assert "/api/token/status?contract=0xabc&chain=base" in calls[0][1]
+    assert "/api/quarantine/feed?limit=5&chain=base" in calls[1][1]
+    assert calls[2][1].endswith("/api/funnel/daily")
+    assert "/api/creator/ownership/challenge?" in calls[3][1]
 
 
 if __name__ == "__main__":

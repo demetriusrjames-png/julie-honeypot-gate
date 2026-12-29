@@ -8,4 +8,4 @@ details so the caller (or its wallet layer) decides whether to pay.
 from .client import JulieClient, JulieError, PaymentRequired, is_safe
 
 __all__ = ["JulieClient", "JulieError", "PaymentRequired", "is_safe"]
-__version__ = "3.8.1"
+__version__ = "3.9.0"
