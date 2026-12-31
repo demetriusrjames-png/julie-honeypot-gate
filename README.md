@@ -1,4 +1,6 @@
 # julie-honeypot-gate
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-demetriusrjames-png-julie-honeypot-gate-d2304adc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-demetriusrjames-png-julie-honeypot-gate-d2304adc)
+
 
 Pre-swap honeypot and risk gate for trading bots and agents, backed by
 [Julie Security Network](https://juliesecuritynetwork.com/).
