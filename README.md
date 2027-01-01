@@ -16,9 +16,11 @@ apm install demetriusrjames-png/julie-honeypot-gate#v1.0.0
 Before swapping into an unfamiliar token, your agent runs one Julie check
 (MCP, npm `julie-guard`, or HTTP/x402) and reads the verdict: quarantined
 means do not swap; clear means proceed with your normal trade checks.
+Every newly created token is quarantined as uncertified until certified;
+technical risk is reported separately from certification status.
 
-Pricing: 1 free check per 24 hours, then $0.01 per check via x402, or a
-$4.99 / 24-hour pass for volume. Set a spend cap before enabling autopay.
+Pricing: 10 free checks per day per caller, then $0.01 per check via x402,
+or a $4.99 / 24-hour pass for volume. Set a spend cap before enabling autopay.
 
 - Site and docs: https://juliesecuritynetwork.com/
 - MCP: https://juliesecuritynetwork.com/mcp
